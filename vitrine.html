@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demonstração de Vitrine</title>
+  <meta name="description" content="Vitrine online da Letras e Logo Decoração: confira peças e serviços disponíveis, com atualização em tempo real." />
+  <link rel="canonical" href="https://www.letraselogodecoracao.com.br/vitrine.html" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="apple-touch-icon" href="img/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ===== Página de vitrine: sem rolagem, header fixo de 80px, iframe ocupa o restante ===== */
+    html, body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    #scrollProgress { display: none; }
+
+    .header-inner { height: 80px; }
+    .logo img { height: 48px; }
+
+    @media (min-width: 1150px) {
+      .header-inner { height: 80px; }
+      .logo img { height: 48px; }
+    }
+
+    .vitrine-frame-wrap {
+      position: fixed;
+      top: 80px;
+      left: 0;
+      width: 100%;
+      height: calc(100vh - 80px);
+      overflow: hidden;
+      background: var(--cinza-claro);
+    }
+
+    .vitrine-frame-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de progresso de rolagem (não utilizada nesta página, mantida por compatibilidade com script.js) -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">
+          <img src="img/logo.png" alt="Letras e Logo Decoração - Logo">
+        </div>
+
+        <nav class="nav-links">
+          <a href="index.html#inicio">Início</a>
+          <a href="index.html#sobre">Sobre</a>
+          <a href="index.html#servicos">Serviços</a>
+          <a href="index.html#processo">Processo</a>
+          <a href="index.html#diferenciais">Diferenciais</a>
+          <a href="index.html#contato">Contato</a>
+        </nav>
+
+        <div class="header-cta">
+          <a href="https://wa.me/5531990064599" target="_blank" rel="noopener noreferrer" class="btn btn-primario">
+            <i class="fab fa-whatsapp"></i> Fale conosco
+          </a>
+        </div>
+
+        <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+      <div class="mobile-nav" id="mobileNav">
+        <a href="index.html#inicio">Início</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#servicos">Serviços</a>
+        <a href="index.html#processo">Processo</a>
+        <a href="index.html#diferenciais">Diferenciais</a>
+        <a href="index.html#contato">Contato</a>
+        <a href="https://wa.me/5531990064599" target="_blank" rel="noopener noreferrer" class="btn btn-primario">
+          <i class="fab fa-whatsapp"></i> Fale conosco
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== IFRAME DA VITRINE ===== -->
+  <div class="vitrine-frame-wrap">
+    <iframe id="vitrineFrame" src="https://letraselogo.egestor.com.br/vitrine/" title="Vitrine online Letras e Logo Decoração"></iframe>
+  </div>
+
+  <!-- ===== BANNER DE COOKIES / LGPD ===== -->
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Aviso de cookies">
+    <div class="cookie-banner-text">
+      <p>Usamos cookies para melhorar sua experiência de navegação e cumprir a LGPD. Você pode aceitar todos, rejeitar os não essenciais ou personalizar suas preferências. Saiba mais na nossa <a href="politica-de-privacidade.html">Política de Privacidade</a>.</p>
+    </div>
+    <div class="cookie-banner-actions">
+      <button class="btn btn-outline-claro" id="cookieRejeitar">Rejeitar</button>
+      <button class="btn btn-outline-claro" id="cookiePersonalizar">Personalizar</button>
+      <button class="btn btn-primario" id="cookieAceitar">Aceitar todos</button>
+    </div>
+  </div>
+
+  <!-- ===== MODAL DE PREFERÊNCIAS DE COOKIES ===== -->
+  <div class="cookie-modal-overlay" id="cookieModalOverlay"></div>
+  <div class="cookie-modal" id="cookieModal" role="dialog" aria-modal="true" aria-label="Preferências de cookies">
+    <div class="cookie-modal-header">
+      <h3>Preferências de cookies</h3>
+      <button class="cookie-modal-close" id="cookieModalClose" aria-label="Fechar"><i class="fas fa-xmark"></i></button>
+    </div>
+    <p class="cookie-modal-intro">Escolha quais cookies você permite que o nosso site utilize. Você pode alterar essas preferências quando quiser.</p>
+
+    <div class="cookie-category">
+      <div class="cookie-category-head">
+        <div>
+          <h4>Cookies necessários</h4>
+          <p>Essenciais para o funcionamento do site. Não podem ser desativados.</p>
+        </div>
+        <label class="cookie-toggle">
+          <input type="checkbox" checked disabled>
+          <span class="cookie-toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="cookie-category">
+      <div class="cookie-category-head">
+        <div>
+          <h4>Cookies analíticos</h4>
+          <p>Nos ajudam a entender como você navega pelo site, para melhorar sua experiência.</p>
+        </div>
+        <label class="cookie-toggle">
+          <input type="checkbox" id="prefAnaliticos">
+          <span class="cookie-toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="cookie-category">
+      <div class="cookie-category-head">
+        <div>
+          <h4>Cookies de marketing</h4>
+          <p>Usados para medir cliques em botões de contato e a eficácia das nossas campanhas.</p>
+        </div>
+        <label class="cookie-toggle">
+          <input type="checkbox" id="prefMarketing">
+          <span class="cookie-toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="cookie-modal-actions">
+      <button class="btn btn-outline-escuro" id="cookieRejeitarModal">Rejeitar todos</button>
+      <button class="btn btn-primario" id="cookieSalvarPrefs">Salvar preferências</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Ajusta a altura do iframe dinamicamente: 100vh - altura do header
+    function ajustarAlturaVitrine() {
+      var header = document.getElementById('header');
+      var wrap = document.querySelector('.vitrine-frame-wrap');
+      if (!header || !wrap) return;
+      var headerH = header.offsetHeight;
+      wrap.style.top = headerH + 'px';
+      wrap.style.height = (window.innerHeight - headerH) + 'px';
+    }
+    window.addEventListener('resize', ajustarAlturaVitrine);
+    window.addEventListener('load', ajustarAlturaVitrine);
+    ajustarAlturaVitrine();
+  </script>
+</body>
+</html>
